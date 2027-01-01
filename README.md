@@ -4,7 +4,7 @@ Official Model Context Protocol (MCP) server for **SpySERP SERP API** (`https://
 
 Supports **two connection modes**:
 1. **Remote Streamable HTTP MCP (recommended, zero install):** `https://serpapi.spyserp.com/mcp` (MCP `2025-03-26`, stateless JSON-RPC 2.0)
-2. **Local `stdio` MCP CLI:** built from this repository (the npm package is not published yet), zero runtime dependencies, Node.js `>= 20`, proxies all 6 tools over HTTPS using `SPYSERP_API_KEY`.
+2. **Local `stdio` MCP CLI:** `npx -y @spyserp/serp-api-mcp`, zero runtime dependencies, Node.js `>= 20`, proxies all 6 tools over HTTPS using `SPYSERP_API_KEY`.
 
 ---
 
@@ -69,24 +69,19 @@ http_headers = { "Authorization" = "Bearer ss_live_YOUR_API_KEY" }
 
 ### 2. Local `stdio` (`Claude Desktop`, `Cursor`, `Claude Code`, `Codex`, `Antigravity`)
 
-The npm package is not published yet, so build the server from source:
-
+**Claude Code CLI one-liner:**
 ```bash
-git clone https://github.com/SpySERP/serp-api-mcp.git
-cd serp-api-mcp
-npm ci
-npm run build
+claude mcp add --env SPYSERP_API_KEY=ss_live_YOUR_API_KEY --transport stdio spyserp-serp-api \
+  -- npx -y @spyserp/serp-api-mcp
 ```
-
-Then use the absolute path to `dist/cli.js` in the config.
 
 **Claude Desktop (`claude_desktop_config.json`) / Cursor (`.cursor/mcp.json`) / Antigravity (`mcp_config.json`):**
 ```json
 {
   "mcpServers": {
     "spyserp-serp-api": {
-      "command": "node",
-      "args": ["/absolute/path/to/serp-api-mcp/dist/cli.js"],
+      "command": "npx",
+      "args": ["-y", "@spyserp/serp-api-mcp"],
       "env": {
         "SPYSERP_API_KEY": "ss_live_YOUR_API_KEY"
       }
@@ -98,8 +93,8 @@ Then use the absolute path to `dist/cli.js` in the config.
 **Codex (`~/.codex/config.toml`):**
 ```toml
 [mcp_servers.spyserp_serp_api]
-command = "node"
-args = ["/absolute/path/to/serp-api-mcp/dist/cli.js"]
+command = "npx"
+args = ["-y", "@spyserp/serp-api-mcp"]
 
 [mcp_servers.spyserp_serp_api.env]
 SPYSERP_API_KEY = "ss_live_YOUR_API_KEY"
@@ -115,6 +110,9 @@ SPYSERP_API_KEY = "ss_live_YOUR_API_KEY"
 ## Local Development
 
 ```bash
+git clone https://github.com/SpySERP/serp-api-mcp.git
+cd serp-api-mcp
+npm ci
 npm run typecheck
 npm run build
 npm test
